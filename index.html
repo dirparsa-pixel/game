@@ -1,90 +1,50 @@
-<!DOCTYPE html>
-<html lang="fa">
+<!doctype html>
+<html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <title>نجات ستاره‌های آسمان</title>
-    <style>
-        body {
-            font-family: 'Comic Sans MS', sans-serif;
-            background-color: #87CEEB;
-            text-align: center;
-            direction: rtl;
-            margin: 0;
-            padding: 20px;
-        }
-        h1 {
-            color: #FFD700;
-            font-size: 36px;
-            text-shadow: 2px 2px #FF4500;
-        }
-        .game-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-            margin-top: 20px;
-        }
-        .item {
-            width: 100px;
-            height: 100px;
-            background-color: #98FB98;
-            border: 3px solid #FF69B4;
-            border-radius: 15px;
-            font-size: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-        }
-        .item:hover {
-            background-color: #FFDAB9;
-        }
-        #message {
-            font-size: 24px;
-            color: #FFFFFF;
-            margin-top: 20px;
-            text-shadow: 1px 1px #000;
-        }
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>دستیار تکلیف</title>
+  <style>
+    body { font-family: Tahoma, Arial, sans-serif; background:#f6f7fb; margin:0; }
+    .wrap { max-width: 560px; margin: 40px auto; padding: 0 16px; }
+    .card { background:#fff; border:1px solid #e6e8f0; border-radius:14px; padding:18px; box-shadow: 0 6px 20px rgba(20,20,40,.06); }
+    h1 { font-size: 18px; margin: 0 0 12px; }
+    p  { margin: 8px 0 16px; color:#333; line-height:1.8; }
+    label { display:block; margin: 10px 0 6px; font-size: 14px; }
+    input { width:100%; box-sizing:border-box; padding:12px; border:1px solid #cfd5e6; border-radius:10px; font-size: 14px; }
+    button { width:100%; margin-top:14px; padding:12px; border:0; border-radius:10px; background:#2f6fed; color:#fff; font-size: 15px; cursor:pointer; }
+    button:disabled { opacity:.6; cursor:not-allowed; }
+    .hint { font-size: 12px; color:#666; margin-top:10px; }
+  </style>
 </head>
-<body>
-    <h1>نجات ستاره‌های آسمان 🌙</h1>
-    <p>روی گل‌ها و پرنده‌ها کلیک کن تا ستاره‌ها رو پیدا کنی!</p>
-    <div class="game-container">
-        <div class="item" onclick="checkItem(this, true)">🌸</div>
-        <div class="item" onclick="checkItem(this, false)">☁️</div>
-        <div class="item" onclick="checkItem(this, true)">🐦</div>
-        <div class="item" onclick="checkItem(this, false)">🌳</div>
-        <div class="item" onclick="checkItem(this, true)">🌷</div>
-        <div class="item" onclick="checkItem(this, false)">🪨</div>
-    </div>
-    <p id="message">چند تا ستاره پیدا کردی؟ ✨</p>
 
-    <script>
-        let starsFound = 0;
-        function checkItem(element, hasStar) {
-            if (hasStar) {
-                element.innerHTML = "✨";
-                element.style.backgroundColor = "#FFFFE0";
-                starsFound++;
-                document.getElementById("message").innerText = `آفرین! ${starsFound} ستاره پیدا کردی!`;
-                if (starsFound === 3) {
-                    document.getElementById("message").innerText = "تبریک! همه ستاره‌ها رو پیدا کردی! ماه خوشحاله 🌙✨";
-                }
-            } else {
-                element.innerHTML = "❌";
-                document.getElementById("message").innerText = "اووه! اینجا ستاره نیست. دوباره امتحان کن!";
-                setTimeout(() => {
-                    element.innerHTML = element.getAttribute("data-original");
-                    document.getElementById("message").innerText = `چند تا ستاره پیدا کردی؟ ✨`;
-                }, 1000);
-            }
-            element.onclick = null; // جلوگیری از کلیک دوباره
-        }
-        // ذخیره ایموجی اصلی برای بازگرداندن
-        document.querySelectorAll(".item").forEach(item => {
-            item.setAttribute("data-original", item.innerHTML);
-        });
-    </script>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>دریافت تکلیف شخصی‌سازی‌شده</h1>
+      <p>نام و کد تحصیلی را وارد کنید و روی «نمایش تکلیف» بزنید.</p>
+
+      <!--
+        حالت ساده (بدون JS):
+        همین فرم POST می‌شود به Webhook، و پاسخ HTML سناریو همان‌جا نمایش داده می‌شود.
+      -->
+      <form method="POST" action="https://hook.us2.make.com/pvomqfrqwmzj36bgpx2nkcaomgamcb74">
+        <label for="firstName">نام</label>
+        <input id="firstName" name="firstName" required />
+
+        <label for="lastName">نام خانوادگی</label>
+        <input id="lastName" name="lastName" required />
+
+        <label for="studentCode">کد تحصیلی</label>
+        <input id="studentCode" name="studentCode" required />
+
+        <button type="submit">نمایش تکلیف</button>
+
+        <div class="hint">
+          اگر کد تحصیلی در گوگل‌شیت پیدا نشود، پیام خطا نمایش داده می‌شود.
+        </div>
+      </form>
+    </div>
+  </div>
 </body>
 </html>
